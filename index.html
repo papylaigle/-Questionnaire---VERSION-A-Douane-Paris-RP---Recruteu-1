@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📝 Questionnaire Recruteur - VERSION A</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #003d82;
+            --secondary: #001f4d;
+            --accent: #d4af37;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --light: #f0f2f5;
+            --dark: #1f2937;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: var(--dark);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+            overflow: hidden;
+        }
+
+        /* HEADER */
+        .header {
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1em;
+            opacity: 0.9;
+        }
+
+        /* MAIN LAYOUT */
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            min-height: calc(100vh - 200px);
+        }
+
+        /* COLONNES */
+        .column {
+            padding: 40px;
+            overflow-y: auto;
+            max-height: 85vh;
+        }
+
+        .column-left {
+            background: var(--light);
+            border-right: 3px solid var(--primary);
+        }
+
+        .column-right {
+            background: white;
+        }
+
+        .column-title {
+            color: var(--primary);
+            font-size: 1.5em;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--primary);
+            font-weight: 700;
+            position: sticky;
+            top: 0;
+            background: inherit;
+            z-index: 100;
+        }
+
+        /* QUESTIONS */
+        .question-block {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--primary);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .question-number {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.1em;
+            margin-bottom: 12px;
+        }
+
+        .question-text {
+            color: var(--dark);
+            font-size: 0.95em;
+            margin-bottom: 15px;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .option {
+            padding: 10px 12px;
+            background: #f9fafb;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 0.9em;
+            color: #4b5563;
+        }
+
+        /* RÉPONSES */
+        .answer-block {
+            background: #f0fdf4;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--success);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .answer-number {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.1em;
+            margin-bottom: 12px;
+        }
+
+        .answer-correct {
+            color: var(--success);
+            font-weight: 700;
+            font-size: 1em;
+            margin-bottom: 12px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--success);
+        }
+
+        .answer-explanation {
+            color: #047857;
+            font-size: 0.9em;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .piege-box {
+            background: #fef3c7;
+            border-left: 3px solid var(--warning);
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 0.85em;
+            color: #92400e;
+            margin-top: 12px;
+        }
+
+        /* BADGES */
+        .badge-piege {
+            display: inline-block;
+            background: var(--danger);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8em;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--light);
+            padding: 30px;
+            text-align: center;
+            color: #6b7280;
+            font-size: 0.9em;
+            border-top: 2px solid var(--primary);
+        }
+
+        footer p {
+            margin: 6px 0;
+        }
+
+        /* PRINT */
+        @media print {
+            body {
+                background: white;
+            }
+
+            .main-layout {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 20px;
+            }
+
+            .column {
+                break-inside: avoid;
+                page-break-after: avoid;
+            }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1200px) {
+            .main-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .column-left {
+                border-right: none;
+                border-bottom: 3px solid var(--primary);
+            }
+        }
+
+        /* SCROLLBAR */
+        .column::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        .column::-webkit-scrollbar-track {
+            background: var(--light);
+        }
+
+        .column::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 5px;
+        }
+
+        .column::-webkit-scrollbar-thumb:hover {
+            background: var(--secondary);
+        }
+
+        .print-btn {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            padding: 20px;
+            background: var(--light);
+            border-top: 2px solid var(--primary);
+        }
+
+        .btn {
+            padding: 12px 28px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.95em;
+            transition: all 0.3s;
+        }
+
+        .btn-print {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .btn-print:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,61,130,0.25);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <h1>🇫🇷 Questionnaire - VERSION A</h1>
+            <p>Douane Paris RP - Recruteur (Questions & Réponses)</p>
+        </div>
+
+        <!-- LAYOUT COLONNES -->
+        <div class="main-layout">
+            <!-- COLONNE GAUCHE - QUESTIONS -->
+            <div class="column column-left">
+                <div class="column-title">❓ QUESTIONS</div>
+
+                <!-- Q1 -->
+                <div class="question-block">
+                    <div class="question-number">Question 1</div>
+                    <div class="question-text">Quel est le tarif de passage standard pour un civile à la Douane ?</div>
+                    <div class="options">
+                        <div class="option">A) 100€</div>
+                        <div class="option">B) 150€</div>
+                        <div class="option">C) 200€</div>
+                        <div class="option">D) 175€</div>
+                    </div>
+                </div>
+
+                <!-- Q2 -->
+                <div class="question-block">
+                    <div class="question-number">Question 2</div>
+                    <div class="question-text">Combien d'agents minimum sont nécessaires pour tenir un barrage douanier ?</div>
+                    <div class="options">
+                        <div class="option">A) 2 agents</div>
+                        <div class="option">B) 3 agents</div>
+                        <div class="option">C) 4 agents</div>
+                        <div class="option">D) 5 agents</div>
+                    </div>
+                </div>
+
+                <!-- Q3 -->
+                <div class="question-block">
+                    <div class="question-number">Question 3 <span class="badge-piege">PIÈGE</span></div>
+                    <div class="question-text">Vous arrêtez un véhicule au barrage. Vous avez le droit de fouiller complètement le véhicule. Vrai ou Faux ?</div>
+                    <div class="options">
+                        <div class="option">A) Vrai, c'est autorisé</div>
+                        <div class="option">B) Faux, c'est interdit</div>
+                    </div>
+                </div>
+
+                <!-- Q4 -->
+                <div class="question-block">
+                    <div class="question-number">Question 4</div>
+                    <div class="question-text">Quel est le pourcentage de revenu versé à la Douane par passage ?</div>
+                    <div class="options">
+                        <div class="option">A) 25%</div>
+                        <div class="option">B) 50%</div>
+                        <div class="option">C) 75%</div>
+                        <div class="option">D) 100%</div>
+                    </div>
+                </div>
+
+                <!-- Q5 -->
+                <div class="question-block">
+                    <div class="question-number">Question 5</div>
+                    <div class="question-text">Quelle est la fréquence radio officielle de la Douane ?</div>
+                    <div class="options">
+                        <div class="option">A) Radio 17</div>
+                        <div class="option">B) Radio 19</div>
+                        <div class="option">C) Radio 25</div>
+                        <div class="option">D) Radio 15</div>
+                    </div>
+                </div>
+
+                <!-- Q6 -->
+                <div class="question-block">
+                    <div class="question-number">Question 6 <span class="badge-piege">PIÈGE LOGIQUE</span></div>
+                    <div class="question-text">Vous trouvez un portefeuille avec 60€ (3 billets de 20€). Vous avez aussi 1 billet de 10€ dans votre poche personnelle. Combien d'argent total avez-vous après ?</div>
+                    <div class="options">
+                        <div class="option">A) 70€</div>
+                        <div class="option">B) 60€</div>
+                        <div class="option">C) 80€</div>
+                        <div class="option">D) 50€</div>
+                    </div>
+                </div>
+
+                <!-- Q7 -->
+                <div class="question-block">
+                    <div class="question-number">Question 7</div>
+                    <div class="question-text">Pouvez-vous poursuivre un civile qui refuse le contrôle et s'enfuit ?</div>
+                    <div class="options">
+                        <div class="option">A) Oui, c'est votre devoir</div>
+                        <div class="option">B) Non, c'est interdit</div>
+                        <div class="option">C) Seulement après 5 minutes</div>
+                        <div class="option">D) Oui, avec renfort Gruppe6</div>
+                    </div>
+                </div>
+
+                <!-- Q8 -->
+                <div class="question-block">
+                    <div class="question-number">Question 8</div>
+                    <div class="question-text">Services publics (Police, Pompiers, Ambulance) : tarif de passage ?</div>
+                    <div class="options">
+                        <div class="option">A) 150€</div>
+                        <div class="option">B) 75€</div>
+                        <div class="option">C) Gratuit</div>
+                        <div class="option">D) 50€</div>
+                    </div>
+                </div>
+
+                <!-- Q9 -->
+                <div class="question-block">
+                    <div class="question-number">Question 9 <span class="badge-piege">PIÈGE</span></div>
+                    <div class="question-text">Un civile refuse le contrôle mais reste calme. Pouvez-vous faire feu SANS SOMMATIONS ?</div>
+                    <div class="options">
+                        <div class="option">A) Oui, toujours</div>
+                        <div class="option">B) Non, seulement s'il force ou se sauve</div>
+                        <div class="option">C) Oui, si vous donnez un avertissement d'abord</div>
+                        <div class="option">D) Non jamais</div>
+                    </div>
+                </div>
+
+                <!-- Q10 -->
+                <div class="question-block">
+                    <div class="question-number">Question 10</div>
+                    <div class="question-text">Qui peut fouiller les véhicules sur un barrage douanier ?</div>
+                    <div class="options">
+                        <div class="option">A) Les Douaniers</div>
+                        <div class="option">B) Uniquement les FDO (Police)</div>
+                        <div class="option">C) Gruppe6</div>
+                        <div class="option">D) N'importe qui</div>
+                    </div>
+                </div>
+
+                <!-- Q11 -->
+                <div class="question-block">
+                    <div class="question-number">Question 11</div>
+                    <div class="question-text">Vous trouvez une arme non déclarée. Que faites-vous ?</div>
+                    <div class="options">
+                        <div class="option">A) Vous la confisquez et laissez passer</div>
+                        <div class="option">B) Vous saisissez et appelez la Police</div>
+                        <div class="option">C) Vous laissez le civile partir avec</div>
+                        <div class="option">D) Vous attendez le chef</div>
+                    </div>
+                </div>
+
+                <!-- Q12 -->
+                <div class="question-block">
+                    <div class="question-number">Question 12</div>
+                    <div class="question-text">Pouvez-vous faire 2 barrages simultanés bloquant complètement le périphérique ?</div>
+                    <div class="options">
+                        <div class="option">A) Oui, c'est efficace</div>
+                        <div class="option">B) Non, c'est interdit</div>
+                        <div class="option">C) Oui, avec 8 agents</div>
+                        <div class="option">D) Oui, si approuvé par le chef</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- COLONNE DROITE - RÉPONSES -->
+            <div class="column column-right">
+                <div class="column-title">✅ RÉPONSES & EXPLICATIONS</div>
+
+                <!-- R1 -->
+                <div class="answer-block">
+                    <div class="answer-number">Question 1</div>
+                    <div class="answer-correct">✅ RÉPONSE : B) 150€</div>
+                    <div class="answer-explanation">Tarif officiel : 150€ par passage (sauf services publics gratuit). C'est la tarification de base pour tous les civiles.</div>
+                </div>
+
+                <!-- R2 -->
+                <div class="answer-block">
+                    <div class="answer-number">Question 2</div>
+                    <div class="answer-correct">✅ RÉPONSE : C) 4 agents</div>
+                    <div class="answer-explanation">Règle obligatoire : minimum 4 agents pour un barrage douanier. C'est un effectif non-négociable.</div>
+                </div>
+
+                <!-- R3 -->
+                <div class="answer-block">
+                    <div class="answer-number">Question 3</div>
+                    <div class="answer-correct">✅ RÉPONSE : B) Faux</div>
+                    <div class="answer-explanation">INTERDIT aux Douaniers de fouiller le véhicule. Seuls les FDO (Police) peuvent fouiller les véhicules.</div>
+                    <div class="piege-box">
+                        <strong>🔴 PIÈGE :</strong> Les candidats confondent souvent fouille passagers (autorisée) et fouille véhicule (interdite).
+                    </div>
+                </div>
+
+                <!-- R4 -->
+                <div class="answer-block">
+                    <div class="answer-number">Question 4</div>
+                    <div class="answer-correct">✅ RÉPONSE : B) 50%</div>
+                    <div class="answer-explanation">Pour chaque passage de 150€, la Douane reçoit 50% = 75€. Ceci est obligatoire.</div>
+                </div>
+
+                <!-- R5 -->
+                <div class="answer-block">
+                    <div class="answer-number">Question 5</div>
+                    <div class="answer-correct">✅ RÉPONSE : C) Radio 25</div>
+                    <div class="answer-explanation">Radio 25 = Douane officielle | Radio 17 = Police | Radio 18 = Pompiers | Radio 19 = Gendarmerie | Radio 15 = SAMU.</div>
+                </div>
+
+                <!-- R6 -->
+                <div class="answer-block">
+                    <div class="answer-number">Question 6</div>
+                    <div class="answer-correct">✅ RÉPONSE : A) 70€</div>
+                    <div class="answer-explanation">Le portefeuille trouvé (60€) + votre argent personnel (10€) = 70€ total.</div>
+                    <div class="piege-box">
+                        <strong>🔴 PIÈGE LOGIQUE :</strong> Teste si le candidat peut résoudre un problème simple. Certains confondent le montant du portefeuille avec le total.
+                    </div>
+                </div>
+
+                <!-- R7 -->
+                <div class="answer-block">
+                    <div class="answer-number">Question 7</div>
+                    <div class="answer-correct">✅ RÉPONSE : B) Non</div>
+                    <div class="answer-explanation">INTERDIT aux Douaniers de poursuivre et d'entamer un refus d'opération. Appelez la Police à la place.</div>
+                </div>
+
+                <!-- R8 -->
+                <div class="answer-block">
+                    <div class="answer-number">Question 8</div>
+                    <div class="answer-correct">✅ RÉPONSE : C) Gratuit</div>
+                    <div class="answer-explanation">Les services publics passent SANS PAIEMENT. C'est obligatoire de les laisser passer.</div>
+                </div>
+
+                <!-- R9 -->
+                <div class="answer-block">
+                    <div class="answer-number">Question 9</div>
+                    <div class="answer-correct">✅ RÉPONSE : B) Non, seulement s'il force ou se sauve</div>
+                    <div class="answer-explanation">Vous pouvez tirer SANS SOMMATIONS SEULEMENT si : Forçage du barrage OU Refus d'arrêt OU Marche arrière d'urgence.</div>
+                    <div class="piege-box">
+                        <strong>🔴 PIÈGE :</strong> Teste la compréhension des conditions d'utilisation de la force. Pas sur simple refus calme.
+                    </div>
+                </div>
+
+                <!-- R10 -->
+                <div class="answer-block">
+                    <div class="answer-number">Question 10</div>
+                    <div class="answer-correct">✅ RÉPONSE : B) Uniquement les FDO</div>
+                    <div class="answer-explanation">EXCLUSIF : Seuls les FDO (Policiers) peuvent fouiller les véhicules. Pas les Douaniers, pas Gruppe6.</div>
+                </div>
+
+                <!-- R11 -->
+                <div class="answer-block">
+                    <div class="answer-number">Question 11</div>
+                    <div class="answer-correct">✅ RÉPONSE : B) Vous saisissez et appelez Police</div>
+                    <div class="answer-explanation">Procédure : Saisir IMMÉDIATEMENT → Police IMMÉDIATE → Documenter → Arrestation civile.</div>
+                </div>
+
+                <!-- R12 -->
+                <div class="answer-block">
+                    <div class="answer-number">Question 12</div>
+                    <div class="answer-correct">✅ RÉPONSE : B) Non, interdit</div>
+                    <div class="answer-explanation">INTERDIT : Faire 2 barrages simultanés qui bloquent complètement les axes du périphérique.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <footer>
+            <p><strong>🇫🇷 Douane Paris RP - Questionnaire VERSION A (Recruteur)</strong></p>
+            <p>Score minimum requis : 70% (8-9/12 bonnes réponses) | ✅ Réponses pour Recruteur</p>
+            <p style="margin-top: 10px; font-size: 0.85em;">Questions à gauche | Réponses & Explications à droite</p>
+        </footer>
+
+        <!-- PRINT -->
+        <div class="print-btn">
+            <button class="btn btn-print" onclick="window.print()">🖨️ Imprimer</button>
+        </div>
+    </div>
+</body>
+</html>
